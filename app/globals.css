@@ -271,7 +271,7 @@ p {
 .stack {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 10px 22px;
   align-items: center;
   font-size: 15px;
   font-weight: 600;
@@ -281,14 +281,12 @@ p {
 .stack-label {
   color: var(--muted);
   font-weight: 500;
-  margin-right: 6px;
+  margin-right: 0;
 }
 
 .chip {
-  background: var(--violet-soft);
   color: var(--violet-dark);
-  padding: 8px 16px;
-  border-radius: 999px;
+  padding: 8px 0;
 }
 
 /* Блок «Чему хочу научиться» */
