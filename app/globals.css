@@ -17,6 +17,13 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
@@ -48,15 +55,15 @@ p {
 
 .page {
   min-height: 100vh;
-  padding: 32px 24px 64px;
+  padding: 32px clamp(16px, 4vw, 40px) 64px;
 }
 
 .container {
-  max-width: 1040px;
+  max-width: 1120px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 80px;
+  gap: clamp(56px, 7vw, 104px);
 }
 
 /* Шапка */
@@ -86,6 +93,7 @@ p {
 .nav-links a {
   color: var(--ink);
   text-decoration: none;
+  padding: 6px 0;
 }
 
 .nav-links a.nav-accent {
@@ -113,7 +121,7 @@ p {
 
 .hero h1 {
   font-family: var(--font-display);
-  font-size: clamp(44px, 9vw, 92px);
+  font-size: clamp(40px, 11vw, 104px);
   line-height: 0.98;
   font-weight: 800;
   letter-spacing: -0.04em;
@@ -124,8 +132,8 @@ p {
 }
 
 .lead {
-  max-width: 420px;
-  font-size: 15px;
+  max-width: 540px;
+  font-size: clamp(16px, 0.9vw + 8px, 20px);
   line-height: 1.6;
   color: var(--muted);
 }
@@ -196,14 +204,14 @@ p {
   background: var(--white);
   border: 1.5px solid var(--ink);
   border-radius: 24px;
-  padding: 28px;
+  padding: clamp(20px, 3vw, 32px);
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
 .card p {
-  font-size: 16px;
+  font-size: clamp(16px, 0.2vw + 14px, 17px);
   line-height: 1.6;
   color: var(--muted);
 }
@@ -235,12 +243,29 @@ p {
   gap: 24px;
 }
 
-#about .card {
-  flex-basis: 340px;
+/* Сетки карточек: 1 колонка на телефоне, 2 колонки от 700px */
+#about,
+.projects .cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
 }
 
+#about .card,
 .projects .card {
-  flex-basis: 420px;
+  flex: none;
+  min-width: 0;
+}
+
+@media (min-width: 700px) {
+  #about,
+  .projects .cards {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  #about .card:last-child {
+    grid-column: 1 / -1;
+  }
 }
 
 .stack {
@@ -326,15 +351,40 @@ p {
     padding: 24px 16px 48px;
   }
 
-  .container {
-    gap: 56px;
-  }
-
   .learn {
     padding: 36px 24px;
   }
 
+  .nav {
+    font-size: 15px;
+  }
+
   .nav-links {
-    gap: 18px;
+    gap: 14px;
+  }
+
+  /* Кнопки в столбик, одной ширины */
+  .buttons {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .buttons .btn {
+    text-align: center;
+  }
+
+  .contact {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* Плашки в блоке «Чему хочу научиться» одной ширины */
+  .learn-list {
+    flex-direction: column;
+  }
+
+  .learn-chip {
+    text-align: center;
   }
 }
